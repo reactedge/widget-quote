@@ -3,7 +3,7 @@
   "widget": "quote",
   "description": "Builds a local product quote without adding items to the Magento cart.",
   "useCases": [
-    "Selecting Request a quote opens the product quote dialog",
+    "Visitors can open the product quote dialog from the quote request control",
     "Adding a product search result updates the quote subtotal without changing the cart",
     "Closing the quote with Escape preserves the added product when the dialog reopens"
   ],

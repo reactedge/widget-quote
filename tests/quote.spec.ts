@@ -69,7 +69,7 @@ test.describe("Quote Widget", () => {
         await expect(quote).toBeVisible();
     });
 
-    test("Selecting Request a quote opens the product quote dialog", async () => {
+    test("Visitors can open the product quote dialog from the quote request control", async () => {
         const dialog = quote.locator("[data-quote-dialog]");
         await expect(quote.locator("[data-quote-open]")).toHaveText("Request a quote");
         await expect(dialog).not.toBeVisible();
