@@ -1,7 +1,28 @@
 {
   "id": "quote",
   "widget": "quote",
-  "description": "Builds a local product quote without adding items to the Magento cart.",
+  "description": "Allow visitors to search a Magento product catalogue, configure products, build an itemised quote and estimate delivery costs without modifying their shopping cart.",
+  "useCases": [
+    "Display the quote button using the title defined in the contract.",
+    "Allow visitors to open and close the quote builder.",
+    "Display the quote heading using the title and colour defined in the contract.",
+    "Allow visitors to search the Magento product catalogue once the minimum search length defined in the contract is reached.",
+    "Apply product filters inferred from the visitor's search terms when supplied by the Intent Discovery service.",
+    "Allow visitors to refine product search results using the available product filters.",
+    "Allow visitors to clear selected product filters.",
+    "Allow visitors to add products from the search results to their quote.",
+    "Allow visitors to select the required options for configurable products.",
+    "Allow visitors to increase or decrease the quantity of each product in the quote.",
+    "Allow visitors to remove individual products from the quote.",
+    "Update the estimated subtotal whenever the contents of the quote change.",
+    "Allow visitors to request delivery estimates using their postcode and the country defined in the contract.",
+    "Prevent delivery estimation until the quote contains products and all required product options have been selected.",
+    "Display the available delivery methods and their estimated costs separately from the product subtotal.",
+    "Inform visitors when no delivery methods are available for their postcode.",
+    "Inform visitors when delivery estimation fails.",
+    "Preserve the quote contents when visitors close and reopen the quote builder.",
+    "Allow visitors to build and modify a quote without changing their shopping cart."
+  ],
   "signals": {
     "consumes": [],
     "emits": []
