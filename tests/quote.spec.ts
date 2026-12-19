@@ -69,7 +69,7 @@ test.describe("Quote Widget", () => {
         await expect(quote).toBeVisible();
     });
 
-    test("starts with a trigger and opens the quote modal", async () => {
+    test("Selecting Request a quote opens the product quote dialog", async () => {
         const dialog = quote.locator("[data-quote-dialog]");
         await expect(quote.locator("[data-quote-open]")).toHaveText("Request a quote");
         await expect(dialog).not.toBeVisible();
@@ -80,7 +80,7 @@ test.describe("Quote Widget", () => {
         await expect(dialog.getByRole("heading", { name: "Add this product" })).toHaveCount(0);
     });
 
-    test("searches products and adds a result to the quote", async () => {
+    test("Adding a product search result updates the quote subtotal without changing the cart", async () => {
         const dialog = quote.locator("[data-quote-dialog]");
         await quote.locator("[data-quote-open]").click();
         await dialog.locator("[data-quote-search]").fill("Trail");
@@ -97,7 +97,7 @@ test.describe("Quote Widget", () => {
         expect(cartMutationRequests).toEqual([]);
     });
 
-    test("closes with Escape and preserves searched quote state when reopened", async ({ page }) => {
+    test("Closing the quote with Escape preserves the added product when the dialog reopens", async ({ page }) => {
         const dialog = quote.locator("[data-quote-dialog]");
         await quote.locator("[data-quote-open]").click();
         await dialog.locator("[data-quote-search]").fill("Trail");
