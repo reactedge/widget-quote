@@ -1,6 +1,6 @@
 type Props = {
     title: string;
-    onOpen: () => void;
+    onOpen?: () => void;
 };
 
 export const QuoteTrigger = ({ title, onOpen }: Props) => (
