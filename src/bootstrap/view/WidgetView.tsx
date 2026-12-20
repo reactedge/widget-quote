@@ -1,6 +1,5 @@
 import { readWidgetConfig } from "../config/Config.ts";
-import { SystemStateProvider } from "../../state/System/SystemStateProvider.tsx";
-import { WidgetQuote } from "../../components/WidgetQuote.tsx";
+import { QuoteTrigger } from "../../components/quote/QuoteTrigger.tsx";
 
 type Props = {
     contract: unknown;
@@ -8,11 +7,11 @@ type Props = {
 };
 
 export const WidgetView = ({ contract, runtime }: Props) => {
-    const config = readWidgetConfig(contract, runtime);
+    const { data } = readWidgetConfig(contract, runtime);
 
-    if (!config) return null;
-
-    return <SystemStateProvider config={config.integrations} runtime={config.runtime} >
-        <WidgetQuote config={config} />
-    </SystemStateProvider>
+    return (
+        <section className="quote" aria-label={data.title}>
+            <QuoteTrigger title={data.title} />
+        </section>
+    );
 };
