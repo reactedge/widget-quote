@@ -7,19 +7,7 @@ import { WidgetComponent } from "../dist/npm/ssr.js";
 
 const id = checkNpmPackage({ css: true });
 const contract = JSON.parse(readFileSync("public/default.json", "utf8"));
-const runtime = {
-  "integrations": {
-    "magentoGraphql": {
-      "api": "https://example.test/graphql"
-    },
-    "intentApi": {
-      "baseUrl": "https://example.test"
-    }
-  },
-  "context": {
-    "storeCode": "default"
-  }
-};
-const html = renderToStaticMarkup(createElement(WidgetComponent, { contract, runtime }));
+const html = renderToStaticMarkup(createElement(WidgetComponent, { contract }));
 assert.ok(html.includes(`reactedge-${id}`));
-assert.ok(html.includes("Request a quote"));
+assert.match(html, /data-quote-open/);
+assert.ok(html.includes(contract.data.title));
