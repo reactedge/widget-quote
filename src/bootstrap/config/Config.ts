@@ -3,16 +3,8 @@ import type {WidgetActivity} from "@reactedge/framework/activity";
 import {parseRuntimeConfig, type SchemaRuntimeConfig} from "./ConfigSchemaRuntime.ts";
 
 export interface WidgetConfig {
-    readonly data: {
-        title: string;
-    }
-
-    readonly settings: {
-        colour: string;
-        countryCode: string;
-        minSearchLength: number;
-    };
-
+    readonly data: SchemaWidgetConfig["data"];
+    readonly settings: SchemaWidgetConfig["settings"];
     readonly runtime: RuntimeConfig
     readonly integrations: ResolvedConfigIntegrations
 }
@@ -67,25 +59,10 @@ export interface ResolvedConfigIntegrations {
 
 export const WIDGET_ID = 'quote';
 
-/**
- * Validates and resolves the Contact Us widget configuration.
- *
- * Both the widget contract and the runtime configuration are treated
- * as untrusted input. Once validated, the configuration is normalized,
- * resolved and frozen before being exposed to the React application.
- *
- * This function represents the trust boundary between the ReactEdge
- * runtime and the widget implementation.
- *
- * The resolved configuration includes the Cloudflare integration
- * required to render the captcha.
- *
- * @param contract - Widget contract supplied by the host platform.
- * @param runtime - Runtime services supplied by the orchestrator.
- * @param activity - Activity logger for bootstrap events.
- * @returns An immutable Contact Us configuration.
- * @throws When either configuration is invalid.
- */
+export function readPreviewConfig(contract: unknown): Readonly<SchemaWidgetConfig> {
+    return Object.freeze(parseConfig(contract));
+}
+
 export function readWidgetConfig(
     contract: unknown,
     runtime: unknown,
@@ -127,8 +104,8 @@ export function resolveConfig(
             storeCode: runtime.context.storeCode
         },
         integrations: {
-            magentoGraphql: runtime.integrations?.magentoGraphql,
-            intentApi: runtime.integrations?.intentApi
+            magentoGraphql: runtime.integrations.magentoGraphql,
+            intentApi: runtime.integrations.intentApi
         }
     };
 }

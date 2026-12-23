@@ -7,11 +7,7 @@ export const SchemaRuntimeConfig = z.object({
         }),
         intentApi: z.object({
             baseUrl: z.string().url(),
-        }),
-        googleMaps: z.object({
-            apiKey: z.string(),
-            placeId: z.string()
-        }).optional()
+        })
     }),
     context: z.object({
         storeCode: z.string()

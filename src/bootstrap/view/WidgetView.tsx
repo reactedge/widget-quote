@@ -1,13 +1,9 @@
-import { readWidgetConfig } from "../config/Config.ts";
+import type { PreviewProps } from "../../../api/types/ssr.js";
+import { readPreviewConfig } from "../config/Config.ts";
 import { QuoteTrigger } from "../../components/quote/QuoteTrigger.tsx";
 
-type Props = {
-    contract: unknown;
-    runtime: unknown;
-};
-
-export const WidgetView = ({ contract, runtime }: Props) => {
-    const { data } = readWidgetConfig(contract, runtime);
+export const WidgetView = ({ contract }: PreviewProps) => {
+    const { data } = readPreviewConfig(contract);
 
     return (
         <section className="quote" aria-label={data.title}>
